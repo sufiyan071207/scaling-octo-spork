@@ -1,32 +1,16 @@
-name: Firebase Deployment
+# React + Vite
 
-on:
-  push:
-    branches:
-      - main  # or your deployment branch
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
+Currently, two official plugins are available:
 
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
+## React Compiler
 
-      - name: Install dependencies
-        run: npm ci  # or npm install
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-      - name: Build project
-        run: npm run build  # adjust if your build command is different
+## Expanding the ESLint configuration
 
-      - name: Deploy to Firebase
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-        run: |
-          npm install -g firebase-tools
-          firebase deploy --only hosting
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
